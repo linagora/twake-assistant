@@ -4,7 +4,11 @@ import React from 'react'
 import { I18n, initTranslation } from 'twake-i18n'
 
 import { Answer } from '@/components/Messages/Answer'
+import { ChatEventError, classifyChatError } from '@/lib/chatErrors'
 import en from '@/locales/en.json'
+import fr from '@/locales/fr.json'
+
+const DICTIONARIES = { en, fr }
 
 let mockMessage = null
 
@@ -27,17 +31,27 @@ const answer = (text, status, custom = {}) => ({
   metadata: { custom }
 })
 
-function renderAnswer(message, props = {}) {
+// Throws for a language without a dictionary, as the require of the app does
+function requireDictionary(lang) {
+  if (!DICTIONARIES[lang]) throw new Error(`No dictionary for ${lang}`)
+  return DICTIONARIES[lang]
+}
+
+function renderAnswer(message, props = {}, lang = 'en') {
   mockMessage = message
 
   return render(
-    <I18n lang="en" polyglot={initTranslation('en', () => en)}>
+    <I18n lang={lang} polyglot={initTranslation(lang, requireDictionary)}>
       <Answer {...props} />
     </I18n>
   )
 }
 
 describe('Answer', () => {
+  afterEach(() => {
+    jest.restoreAllMocks()
+  })
+
   it('waits for the answer', () => {
     renderAnswer(answer('', 'running'))
 
@@ -158,6 +172,83 @@ describe('Answer', () => {
       /^You have reached your weekly AI limit\.$/
     )
     expect(screen.queryByText(/temporarily unavailable/)).toBe(null)
+  })
+
+  it('tells when the limit of the AI quota resets', () => {
+    renderAnswer(
+      answer('', 'incomplete', {
+        isError: true,
+        error: {
+          kind: 'quota',
+          window: 'week',
+          resetsAt: '2026-12-13T23:00:00Z'
+        }
+      })
+    )
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      'You have reached your weekly AI limit. You can use the AI again on December 13, 2026 at 11:00 PM.'
+    )
+  })
+
+  it('tells a refusal of the AI quota as the chat classifies it', () => {
+    const message =
+      'AI usage limit reached: month window. It resets at 2027-01-01T00:00:00Z.'
+    const error = classifyChatError(
+      new ChatEventError(message, {
+        object: 'error',
+        message,
+        type: 'ai_quota_exceeded',
+        window: 'month',
+        resets_at: '2027-01-01T00:00:00Z'
+      })
+    )
+
+    renderAnswer(answer('', 'incomplete', { isError: true, error }))
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      'You have reached your monthly AI limit. You can use the AI again on January 1, 2027 at 12:00 AM.'
+    )
+  })
+
+  it('tells when the limit of the AI quota resets in the language of the user', () => {
+    renderAnswer(
+      answer('', 'incomplete', {
+        isError: true,
+        error: {
+          kind: 'quota',
+          window: 'session',
+          resetsAt: '2026-12-13T23:00:00Z'
+        }
+      }),
+      {},
+      'fr'
+    )
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      "Vous avez atteint la limite d'IA de votre session de 5 heures. Vous pourrez de nouveau utiliser l'IA le 13 décembre 2026 à 23:00."
+    )
+  })
+
+  it('writes the time in the language of the texts when the app has none in the language of the user', () => {
+    jest.spyOn(console, 'warn').mockImplementation(() => {})
+
+    renderAnswer(
+      answer('', 'incomplete', {
+        isError: true,
+        error: {
+          kind: 'quota',
+          window: 'week',
+          resetsAt: '2026-12-13T23:00:00Z'
+        }
+      }),
+      {},
+      'nl_NL'
+    )
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      'You have reached your weekly AI limit. You can use the AI again on December 13, 2026 at 11:00 PM.'
+    )
   })
 
   it('tells that the AI quota is reached, not that the service is unavailable', () => {

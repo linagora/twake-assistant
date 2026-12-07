@@ -31,9 +31,9 @@ function getError(message) {
 export const getErrorKind = message => getError(message).kind
 const getReasoning = message => getPartText(message, 'reasoning')
 
-function getErrorText(error, t) {
+function getErrorText(error, t, textLanguage) {
   return error.kind === 'quota'
-    ? getQuotaRefusalText(error, t)
+    ? getQuotaRefusalText(error, t, textLanguage)
     : t(`chat.errors.${error.kind}`)
 }
 
@@ -139,7 +139,7 @@ export function Answer({
   children,
   ...props
 }) {
-  const { t } = useI18n()
+  const { t, polyglot } = useI18n()
   const text = useMessage(getText)
   const reasoning = useMessage(getReasoning)
   const status = useMessage(message => message.status?.type)
@@ -198,7 +198,9 @@ export function Answer({
       )}
       {isError && (
         <Alert severity="error">
-          {isAssistantGone ? t('chat.assistant_gone') : getErrorText(error, t)}
+          {isAssistantGone
+            ? t('chat.assistant_gone')
+            : getErrorText(error, t, polyglot.locale())}
         </Alert>
       )}
       {isEmpty && (

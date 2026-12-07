@@ -393,6 +393,7 @@
       "quota_month": "Sie haben Ihr monatliches KI-Limit erreicht.",
       "quota_year": "Sie haben Ihr jährliches KI-Limit erreicht.",
       "quota_organization": "Sie haben Ihr jährliches KI-Limit erreicht, und Ihre Organisation hat nichts mehr für Sie übrig.",
+      "quota_resets": "Sie können die KI am %{time} wieder nutzen.",
       "context_too_large": "Der einbezogene Kontext ist zu groß für die KI, die ihn nicht vollständig berücksichtigen konnte. Verkleinern Sie ihn — kürzen Sie die Auswahl oder deaktivieren Sie das Dokument — und versuchen Sie es dann erneut.",
       "server": "Der KI-Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut.",
       "network": "Netzwerkfehler. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",

@@ -393,6 +393,7 @@
       "quota_month": "Bạn đã đạt giới hạn AI hằng tháng.",
       "quota_year": "Bạn đã đạt giới hạn AI hằng năm.",
       "quota_organization": "Bạn đã đạt giới hạn AI hằng năm và tổ chức của bạn không còn gì để cấp cho bạn.",
+      "quota_resets": "Bạn có thể dùng lại AI vào %{time}.",
       "context_too_large": "Ngữ cảnh được đưa vào quá lớn đối với AI, nên AI không thể xem xét toàn bộ. Hãy giảm bớt — rút ngắn vùng chọn hoặc bỏ chọn tài liệu — rồi thử lại.",
       "server": "Dịch vụ AI tạm thời không khả dụng. Vui lòng thử lại.",
       "network": "Lỗi mạng. Vui lòng kiểm tra kết nối rồi thử lại.",

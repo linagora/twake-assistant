@@ -73,3 +73,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team for the wording
 - Why: the user knows which limit is the one to wait for.
 - Scope: desktop and mobile, the scribe and the assistant, every language of the app.
+
+## 2026-12-07, [UX] The alert of a refusal of the AI quota says when it resets
+
+- Decision: the alert says when the user can use the AI again, as a date and a time rounded up to the minute, in the language of the texts of the app (English when it has none in the language of the user) and the time zone of the user; a time that the stack does not give is left out of the text.
+- Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team for the wording
+- Why: the user knows when asking again will work, and a time written before the instant would be too early.
+- Scope: desktop and mobile, the scribe and the assistant, every language of the app.

@@ -493,17 +493,21 @@ describe('ScribeAnswer', () => {
     expect(screen.queryByRole('button', { name: 'Try again' })).toBe(null)
   })
 
-  it('tells which limit of the AI quota is reached, and does not offer to try again', () => {
+  it('tells which limit of the AI quota is reached, and when it resets, and does not offer to try again', () => {
     renderAnswer(
       answer('', 'incomplete', {
         isError: true,
-        error: { kind: 'quota', window: 'month' }
+        error: {
+          kind: 'quota',
+          window: 'month',
+          resetsAt: '2027-01-01T00:00:00Z'
+        }
       }),
       actions
     )
 
     expect(screen.queryByRole('alert')).toHaveTextContent(
-      /^You have reached your monthly AI limit\.$/
+      'You have reached your monthly AI limit. You can use the AI again on January 1, 2027 at 12:00 AM.'
     )
     expect(screen.queryByRole('button', { name: 'Try again' })).toBe(null)
   })
