@@ -1,4 +1,10 @@
-import { normalizeQuotaRefusal } from '@/lib/quotaRefusal'
+import { initTranslation } from 'twake-i18n'
+
+import { getQuotaRefusalText, normalizeQuotaRefusal } from '@/lib/quotaRefusal'
+import en from '@/locales/en.json'
+
+const english = initTranslation('en', () => en)
+const t = english.t.bind(english)
 
 // The error event of the chat when the AI quota of the user is spent
 function quotaEvent(fields = {}) {
@@ -90,4 +96,25 @@ describe('normalizeQuotaRefusal', () => {
       expect(normalizeQuotaRefusal(notAnEvent)).toBe(null)
     }
   )
+})
+
+describe('getQuotaRefusalText', () => {
+  it.each([
+    ['session', 'You have reached the AI limit of your 5-hour session.'],
+    ['week', 'You have reached your weekly AI limit.'],
+    ['month', 'You have reached your monthly AI limit.'],
+    ['year', 'You have reached your yearly AI limit.'],
+    [
+      'organization',
+      'You have reached your yearly AI limit, and your organization has none left for you.'
+    ]
+  ])('tells the limit of the %s window', (quotaWindow, expected) => {
+    expect(getQuotaRefusalText({ window: quotaWindow }, t)).toBe(expected)
+  })
+
+  it('tells that a limit is reached, and no more, without a window', () => {
+    expect(getQuotaRefusalText({}, t)).toBe(
+      'You have reached your AI usage limit.'
+    )
+  })
 })

@@ -38,3 +38,16 @@ export function normalizeQuotaRefusal(event) {
     ...(isInstant(event.resets_at) && { resetsAt: event.resets_at })
   }
 }
+
+/**
+ * What a refusal of the AI quota tells the user: which limit is reached.
+ *
+ * @param {QuotaRefusal} refusal
+ * @param {(key: string) => string} t
+ * @returns {string}
+ */
+export function getQuotaRefusalText({ window: quotaWindow }, t) {
+  return t(
+    quotaWindow ? `chat.errors.quota_${quotaWindow}` : 'chat.errors.quota'
+  )
+}

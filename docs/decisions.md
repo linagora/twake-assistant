@@ -66,3 +66,10 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team
 - Why: asking again does not help before the limit resets.
 - Scope: desktop and mobile, the scribe and the assistant, every language of the app.
+
+## 2026-12-07, [UX] The alert of a refusal of the AI quota names the limit that is reached
+
+- Decision: the alert names the limit that is reached (the 5-hour session, the week, the month, the year or the organization), and says only that a limit is reached when the stack does not name one; the organization text tells that the user's year is used up and that the organization has none left for the user.
+- Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team for the wording
+- Why: the user knows which limit is the one to wait for.
+- Scope: desktop and mobile, the scribe and the assistant, every language of the app.

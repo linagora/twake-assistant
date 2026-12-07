@@ -141,6 +141,25 @@ describe('Answer', () => {
     )
   })
 
+  it('tells which limit of the AI quota is reached', () => {
+    renderAnswer(
+      answer('', 'incomplete', {
+        isError: true,
+        error: {
+          kind: 'quota',
+          window: 'week',
+          message:
+            'AI usage limit reached: week window. It resets at 2026-12-13T23:00:00Z.'
+        }
+      })
+    )
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      /^You have reached your weekly AI limit\.$/
+    )
+    expect(screen.queryByText(/temporarily unavailable/)).toBe(null)
+  })
+
   it('tells that the AI quota is reached, not that the service is unavailable', () => {
     renderAnswer(
       answer('', 'incomplete', { isError: true, error: { kind: 'quota' } })

@@ -11,6 +11,7 @@ import { useI18n } from 'twake-i18n'
 
 import { Sources } from '@/components/Messages/Sources'
 import styles from '@/components/Messages/styles.styl'
+import { getQuotaRefusalText } from '@/lib/quotaRefusal'
 
 function getPartText(message, type) {
   return message.content
@@ -19,10 +20,22 @@ function getPartText(message, type) {
     .join('')
 }
 
+// One object for every message without an error, so that the selector of
+// useMessage returns the same value for the same state
+const GENERIC_ERROR = { kind: 'generic' }
+
 export const getText = message => getPartText(message, 'text')
-export const getErrorKind = message =>
-  message.metadata?.custom?.error?.kind ?? 'generic'
+function getError(message) {
+  return message.metadata?.custom?.error ?? GENERIC_ERROR
+}
+export const getErrorKind = message => getError(message).kind
 const getReasoning = message => getPartText(message, 'reasoning')
+
+function getErrorText(error, t) {
+  return error.kind === 'quota'
+    ? getQuotaRefusalText(error, t)
+    : t(`chat.errors.${error.kind}`)
+}
 
 function ThinkingDots(props) {
   return (
@@ -136,7 +149,7 @@ export function Answer({
   const isAssistantGone = useMessage(
     message => message.metadata?.custom?.isAssistantGone === true
   )
-  const errorKind = useMessage(getErrorKind)
+  const error = useMessage(getError)
   const sources = useMessage(message => message.metadata?.custom?.sources)
   const hasCall = useMessage(message => !!message.metadata?.custom?.action)
   const isStopped = useMessage(
@@ -185,9 +198,7 @@ export function Answer({
       )}
       {isError && (
         <Alert severity="error">
-          {t(
-            isAssistantGone ? 'chat.assistant_gone' : `chat.errors.${errorKind}`
-          )}
+          {isAssistantGone ? t('chat.assistant_gone') : getErrorText(error, t)}
         </Alert>
       )}
       {isEmpty && (
