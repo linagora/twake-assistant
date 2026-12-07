@@ -1,3 +1,5 @@
+import { normalizeQuotaRefusal } from '@/lib/quotaRefusal'
+
 /**
  * The error event of the realtime, which ends an answer the stack accepted
  */
@@ -5,10 +7,13 @@ export class ChatEventError extends Error {
   /**
    * @param {unknown} message - the message of the event, which the stack may
    * leave out
+   * @param {object|null} [event] - the event itself: some errors say more
+   * than their message
    */
-  constructor(message) {
+  constructor(message, event = null) {
     super(typeof message === 'string' ? message : '')
     this.name = 'ChatEventError'
+    this.event = event
   }
 }
 
@@ -47,25 +52,33 @@ function getKindOfError(error, message) {
 }
 
 /**
- * @typedef {'auth'|'rate_limit'|'context_too_large'|'server'|'network'|'generic'} ChatErrorKind
+ * @typedef {'auth'|'rate_limit'|'quota'|'context_too_large'|'server'|'network'|'generic'} ChatErrorKind
  */
 
 /**
  * @param {unknown} error - what a request to the chat of the stack threw: a
  * FetchError of cozy-stack-client with the HTTP status, a ChatEventError, or
  * the TypeError of a fetch without network
- * @returns {{ kind: ChatErrorKind, status?: number, message?: string }}
+ * @returns {{ kind: ChatErrorKind, status?: number, message?: string } & import('@/lib/quotaRefusal').QuotaRefusal}
+ * `window` and `resetsAt` come with the kind `quota` only
  */
 export function classifyChatError(error) {
   const status = typeof error?.status === 'number' ? error.status : null
   const message = typeof error?.message === 'string' ? error.message : ''
+  const details = {
+    ...(status !== null && { status }),
+    ...(message !== '' && { message })
+  }
+  const refusal =
+    error instanceof ChatEventError ? normalizeQuotaRefusal(error.event) : null
+
+  if (refusal) return { kind: 'quota', ...refusal, ...details }
 
   return {
     kind:
       status !== null
         ? getKindOfStatus(status)
         : getKindOfError(error, message),
-    ...(status !== null && { status }),
-    ...(message !== '' && { message })
+    ...details
   }
 }

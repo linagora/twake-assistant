@@ -481,6 +481,18 @@ describe('ScribeAnswer', () => {
     expect(screen.queryByRole('button', { name: 'Try again' })).toBe(null)
   })
 
+  it('tells that the AI quota is reached, and does not offer to try again', () => {
+    renderAnswer(
+      answer('', 'incomplete', { isError: true, error: { kind: 'quota' } }),
+      actions
+    )
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      /^You have reached your AI usage limit\.$/
+    )
+    expect(screen.queryByRole('button', { name: 'Try again' })).toBe(null)
+  })
+
   it('asks the answer again with the prompt of the request', () => {
     mockThread = {
       messages: [

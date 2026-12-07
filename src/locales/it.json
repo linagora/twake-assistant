@@ -387,6 +387,7 @@
     "errors": {
       "auth": "Errore di autorizzazione. Controlla le tue autorizzazioni Cozy.",
       "rate_limit": "Troppe richieste. Attendi un momento e riprova.",
+      "quota": "Hai raggiunto il tuo limite di utilizzo dell'IA.",
       "context_too_large": "Il contesto incluso è troppo grande per l'IA, che non ha potuto tenerne conto per intero. Riducilo — accorcia la selezione o deseleziona il documento — poi riprova.",
       "server": "Il servizio di IA è temporaneamente non disponibile. Riprova.",
       "network": "Errore di rete. Controlla la connessione e riprova.",

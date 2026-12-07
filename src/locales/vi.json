@@ -387,6 +387,7 @@
     "errors": {
       "auth": "Lỗi ủy quyền. Vui lòng kiểm tra quyền Cozy của bạn.",
       "rate_limit": "Quá nhiều yêu cầu. Vui lòng đợi một lát rồi thử lại.",
+      "quota": "Bạn đã đạt giới hạn sử dụng AI.",
       "context_too_large": "Ngữ cảnh được đưa vào quá lớn đối với AI, nên AI không thể xem xét toàn bộ. Hãy giảm bớt — rút ngắn vùng chọn hoặc bỏ chọn tài liệu — rồi thử lại.",
       "server": "Dịch vụ AI tạm thời không khả dụng. Vui lòng thử lại.",
       "network": "Lỗi mạng. Vui lòng kiểm tra kết nối rồi thử lại.",

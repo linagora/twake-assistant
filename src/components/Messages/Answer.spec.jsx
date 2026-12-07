@@ -141,6 +141,16 @@ describe('Answer', () => {
     )
   })
 
+  it('tells that the AI quota is reached, not that the service is unavailable', () => {
+    renderAnswer(
+      answer('', 'incomplete', { isError: true, error: { kind: 'quota' } })
+    )
+
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      /^You have reached your AI usage limit\.$/
+    )
+  })
+
   it('tells when the assistant of the conversation was deleted', () => {
     renderAnswer(
       answer('', 'incomplete', { isError: true, isAssistantGone: true })

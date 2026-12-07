@@ -31,12 +31,12 @@ jest.mock('@/components/KnowledgeBase/useIsConversationAssistantGone', () => ({
   useIsConversationAssistantGone: jest.fn()
 }))
 
-const answer = (text, status) => ({
+const answer = (text, status, custom = {}) => ({
   id: 'a1',
   isLast: true,
   content: [{ type: 'text', text }],
   status,
-  metadata: { custom: {} }
+  metadata: { custom }
 })
 
 function renderMessage(message) {
@@ -86,6 +86,25 @@ describe('AssistantMessage', () => {
     useIsConversationAssistantGone.mockReturnValue(null)
     renderMessage(answer('Bonjour', { type: 'complete', reason: 'stop' }))
 
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBe(null)
+  })
+
+  it('offers no retry on a refusal of the AI quota, as it fails again until the limit resets', () => {
+    const failed = error =>
+      answer(
+        '',
+        { type: 'incomplete', reason: 'error' },
+        { isError: true, error }
+      )
+
+    const { unmount } = renderMessage(failed({ kind: 'server' }))
+    expect(screen.queryByRole('button', { name: 'Retry' })).toBeInTheDocument()
+    unmount()
+
+    renderMessage(failed({ kind: 'quota' }))
+    expect(screen.queryByRole('alert')).toHaveTextContent(
+      'You have reached your AI usage limit.'
+    )
     expect(screen.queryByRole('button', { name: 'Retry' })).toBe(null)
   })
 })

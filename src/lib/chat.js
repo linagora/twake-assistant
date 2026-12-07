@@ -376,7 +376,9 @@ export function makeChatAdapter({
           getMessageId(response),
           abortSignal
         )) {
-          if (event.object === 'error') throw new ChatEventError(event.message)
+          if (event.object === 'error') {
+            throw new ChatEventError(event.message, event)
+          }
           if (event.object === 'sources') sources = event.content
           if (event.object === 'action') action = readAction(event)
           if (event.object === 'reasoning') {

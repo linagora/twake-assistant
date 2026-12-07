@@ -387,6 +387,7 @@
     "errors": {
       "auth": "Autorisierungsfehler. Bitte überprüfen Sie Ihre Cozy-Berechtigungen.",
       "rate_limit": "Zu viele Anfragen. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+      "quota": "Sie haben Ihr KI-Nutzungslimit erreicht.",
       "context_too_large": "Der einbezogene Kontext ist zu groß für die KI, die ihn nicht vollständig berücksichtigen konnte. Verkleinern Sie ihn — kürzen Sie die Auswahl oder deaktivieren Sie das Dokument — und versuchen Sie es dann erneut.",
       "server": "Der KI-Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut.",
       "network": "Netzwerkfehler. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",

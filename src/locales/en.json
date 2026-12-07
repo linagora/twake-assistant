@@ -387,6 +387,7 @@
     "errors": {
       "auth": "Authorization error. Please check your Cozy permissions.",
       "rate_limit": "Too many requests. Please wait a moment and try again.",
+      "quota": "You have reached your AI usage limit.",
       "context_too_large": "The included context is too large for the AI, which could not take all of it into account. Reduce it — shorten the selection or uncheck the document — then try again.",
       "server": "The AI service is temporarily unavailable. Please try again.",
       "network": "Network error. Check your connection and try again.",
