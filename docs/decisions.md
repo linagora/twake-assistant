@@ -52,3 +52,31 @@ Categories: UX, UI, Product, Architecture, Infra, Tech.
 - Decided by: Paul Tran-Van, in a session with an agent (Claude Code), 2026-11-24
 - Why: linagora/cozy-stack#5291, deployed on staging and production, joins the system messages for the LLM; at the head of the query, the instructions outweighed the tools, and the production LLM seldom called one.
 - Scope: desktop and mobile, the scribe and the assistant, without the documents and with tools.
+
+## 2026-12-07, [Architecture] A refusal of the AI quota is told by the fields of its error event
+
+- Decision: the assistant takes an error event of the chat for a refusal of the AI quota when its `type` is `ai_quota_exceeded`, and reads the window that is spent and when it resets from its `window` and `resets_at` fields, never from its message, each one only when it is usable (a window it knows, an instant); an error whose message holds a 429 and that has no such type stays a rate limit.
+- Decided by: agent, proposed in this pull request, to be confirmed by the maintainers
+- Why: those fields are what cozy-stack gives the apps for a refusal, its message is not meant for users, and a refusal of the gateway itself may still reach the app as a plain error.
+- Scope: desktop and mobile, the scribe and the assistant.
+
+## 2026-12-07, [UX] A refusal of the AI quota is no outage, and is not retried
+
+- Decision: the alert of an answer that the AI quota refuses says that the AI usage limit is reached, not that the service is unavailable, and neither the scribe nor the assistant offers to try it again (no Try again, no Retry).
+- Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team
+- Why: asking again does not help before the limit resets.
+- Scope: desktop and mobile, the scribe and the assistant, every language of the app.
+
+## 2026-12-07, [UX] The alert of a refusal of the AI quota names the limit that is reached
+
+- Decision: the alert names the limit that is reached (the 5-hour session, the week, the month, the year or the organization), and says only that a limit is reached when the stack does not name one; the organization text tells that the user's year is used up and that the organization has none left for the user.
+- Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team for the wording
+- Why: the user knows which limit is the one to wait for.
+- Scope: desktop and mobile, the scribe and the assistant, every language of the app.
+
+## 2026-12-07, [UX] The alert of a refusal of the AI quota says when it resets
+
+- Decision: the alert says when the user can use the AI again, as a date and a time rounded up to the minute, in the language of the texts of the app (English when it has none in the language of the user) and the time zone of the user; a time that the stack does not give is left out of the text.
+- Decided by: agent, proposed in this pull request, to be confirmed by the maintainers and the design team for the wording
+- Why: the user knows when asking again will work, and a time written before the instant would be too early.
+- Scope: desktop and mobile, the scribe and the assistant, every language of the app.

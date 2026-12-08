@@ -387,6 +387,13 @@
     "errors": {
       "auth": "Errore di autorizzazione. Controlla le tue autorizzazioni Cozy.",
       "rate_limit": "Troppe richieste. Attendi un momento e riprova.",
+      "quota": "Hai raggiunto il tuo limite di utilizzo dell'IA.",
+      "quota_session": "Hai raggiunto il limite di IA della tua sessione di 5 ore.",
+      "quota_week": "Hai raggiunto il tuo limite di IA settimanale.",
+      "quota_month": "Hai raggiunto il tuo limite di IA mensile.",
+      "quota_year": "Hai raggiunto il tuo limite di IA annuale.",
+      "quota_organization": "Hai raggiunto il tuo limite di IA annuale e la tua organizzazione non ne ha più per te.",
+      "quota_resets": "Potrai usare di nuovo l'IA il %{time}.",
       "context_too_large": "Il contesto incluso è troppo grande per l'IA, che non ha potuto tenerne conto per intero. Riducilo — accorcia la selezione o deseleziona il documento — poi riprova.",
       "server": "Il servizio di IA è temporaneamente non disponibile. Riprova.",
       "network": "Errore di rete. Controlla la connessione e riprova.",

@@ -490,6 +490,38 @@ describe('makeChatAdapter', () => {
     })
   })
 
+  it('tells a refusal of the AI quota, with its window and when it resets', async () => {
+    const message =
+      'AI usage limit reached: week window. It resets at 2026-12-13T23:00:00Z.'
+    const { adapter } = setup({
+      events: [
+        {
+          object: 'error',
+          message,
+          type: 'ai_quota_exceeded',
+          window: 'week',
+          resets_at: '2026-12-13T23:00:00Z'
+        }
+      ]
+    })
+
+    const results = await run(adapter, [userMessage('Fix it')])
+
+    expect(results.at(-1).status).toEqual({
+      type: 'incomplete',
+      reason: 'error'
+    })
+    expect(results.at(-1).metadata.custom).toEqual({
+      isError: true,
+      error: {
+        kind: 'quota',
+        window: 'week',
+        resetsAt: '2026-12-13T23:00:00Z',
+        message
+      }
+    })
+  })
+
   it('tells when the assistant of the conversation was deleted', async () => {
     const { adapter } = setup({
       events: [{ object: 'error', message: 'assistant not found' }]

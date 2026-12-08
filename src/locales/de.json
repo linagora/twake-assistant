@@ -387,6 +387,13 @@
     "errors": {
       "auth": "Autorisierungsfehler. Bitte überprüfen Sie Ihre Cozy-Berechtigungen.",
       "rate_limit": "Zu viele Anfragen. Bitte warten Sie einen Moment und versuchen Sie es erneut.",
+      "quota": "Sie haben Ihr KI-Nutzungslimit erreicht.",
+      "quota_session": "Sie haben das KI-Limit Ihrer 5-Stunden-Sitzung erreicht.",
+      "quota_week": "Sie haben Ihr wöchentliches KI-Limit erreicht.",
+      "quota_month": "Sie haben Ihr monatliches KI-Limit erreicht.",
+      "quota_year": "Sie haben Ihr jährliches KI-Limit erreicht.",
+      "quota_organization": "Sie haben Ihr jährliches KI-Limit erreicht, und Ihre Organisation hat nichts mehr für Sie übrig.",
+      "quota_resets": "Sie können die KI am %{time} wieder nutzen.",
       "context_too_large": "Der einbezogene Kontext ist zu groß für die KI, die ihn nicht vollständig berücksichtigen konnte. Verkleinern Sie ihn — kürzen Sie die Auswahl oder deaktivieren Sie das Dokument — und versuchen Sie es dann erneut.",
       "server": "Der KI-Dienst ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut.",
       "network": "Netzwerkfehler. Überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
