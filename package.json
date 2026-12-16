@@ -41,7 +41,7 @@
     "babel-preset-cozy-app": "^2.8.4",
     "core-js": "3.50.0",
     "cozy-app-publish": "^0.41.0",
-    "cozy-tsconfig": "^2.0.0",
+    "cozy-tsconfig": "^3.0.0",
     "identity-obj-proxy": "3.0.0",
     "jest": "30.5.2",
     "jest-environment-jsdom": "30.5.2",
@@ -51,7 +51,7 @@
     "rstack": "0.9.5",
     "stylint": "1.5.9",
     "stylus-config-cozy-app": "^0.1.0",
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "dependencies": {
     "@assistant-ui/react": "^0.12.5",
