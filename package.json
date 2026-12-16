@@ -11,7 +11,7 @@
     "start": "rsbuild dev",
     "analyze": "RSDOCTOR=true yarn build",
     "lint": "yarn lint:js && yarn lint:fmt && yarn lint:styles",
-    "lint:js": "rs lint src test",
+    "lint:js": "rs lint --type-check src test",
     "lint:fmt": "rs fmt --check '{src,test}/**/*.{js,jsx,ts,tsx}'",
     "fmt": "rs fmt '{src,test}/**/*.{js,jsx,ts,tsx}'",
     "lint:styles": "stylint src/styles --config ./node_modules/stylus-config-cozy-app/.stylintrc",
